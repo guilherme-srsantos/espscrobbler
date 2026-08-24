@@ -1,0 +1,21 @@
+{
+  "name": "chromaprint",
+  "version": "1.6.1",
+  "description": "Acoustic fingerprinting library (vendored from acoustid/chromaprint v1.6.1, kissfft backend)",
+  "keywords": "acoustid, fingerprint, audio",
+  "license": "LGPL-2.1",
+  "build": {
+    "flags": [
+      "-Isrc",
+      "-Isrc/3rdparty/kissfft",
+      "-DUSE_KISSFFT=1",
+      "-DUSE_INTERNAL_AVRESAMPLE=1",
+      "-DNDEBUG",
+      "-O2"
+    ],
+    "srcFilter": [
+      "+<*>",
+      "-<*_test.cpp>"
+    ]
+  }
+}
