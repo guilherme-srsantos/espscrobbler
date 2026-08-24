@@ -12,9 +12,12 @@ bool AudioCapture::begin() {
       .channel_format = I2S_CHANNEL_FMT_RIGHT_LEFT,
       .communication_format = I2S_COMM_FORMAT_STAND_I2S,
       .intr_alloc_flags = ESP_INTR_FLAG_LEVEL1,
-      // 4 x 4 KB = 16 KB of DMA buffers (~21 ms @ 96 kHz stereo). This was 8
+      // 4 x 4 KB = 16 KB of DMA buffers (~42 ms @ 48 kHz stereo). This was 8
       // buffers (32 KB); trimmed because chromaprint + WiFi + DMA cannot all
       // be heap-resident at once on the classic ESP32.
+      // No MCLK output: PCM1808 boards with an onboard oscillator (SCKI
+      // self-driven) must NOT have the ESP32 driving MCLK into them. Only
+      // the S3 board routes mck via PIN_I2S_MCLK.
       .dma_buf_count = 4,
       .dma_buf_len = 1024,
       .use_apll = false,
