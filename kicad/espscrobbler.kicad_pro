@@ -1,0 +1,85 @@
+{
+  "board": {},
+  "boards": [],
+  "cvpcb": {},
+  "erc": {
+    "erc_exclusions": [],
+    "meta": {
+      "version": 0
+    },
+    "pin_map": [
+    ],
+    "rule_severities": {
+      "bus_to_net_conflict": "warning",
+      "bus_to_bus_conflict": "warning",
+      "duplicate_reference": "error",
+      "duplicate_pin": "error",
+      "extra_units": "warning",
+      "global_label_dangling": "warning",
+      "hier_label_mismatch": "error",
+      "lib_symbol_issues": "warning",
+      "multiple_net_names": "warning",
+      "net_not_bus_connected": "warning",
+      "no_connect_connected": "warning",
+      "no_connect_dangling": "warning",
+      "pin_not_driven": "inactive",
+      "pin_not_driven_conflict": "error",
+      "pin_to_pin": "warning",
+      "power_pin_not_driven": "inactive",
+      "similar_power": "warning",
+      "simulation_model_issues": "warning",
+      "single_pin_power_feed": "inactive",
+      "unannotated": "error",
+      "unconnected": "warning",
+      "unit_disabled": "inactive",
+      "unit_without_io": "inactive"
+    }
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.2,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "bus_width": 0.75
+      }
+    ],
+    "meta": {
+      "version": 3
+    },
+    "net_colors": null
+  },
+  "pcbnew": {
+    "last_page_size_descriptors": []
+  },
+  "schematic": {
+    "annotate_start_num": 0,
+    "drawing": {
+      "default_line_width": 0.15
+    },
+    "page_layout_descr_file": "",
+    "plot_data": {},
+    "subpart_id_separator": 1,
+    "update_existing_annotations": false
+  },
+  "sheets": [
+    [
+      "..",
+      ""
+    ]
+  ],
+  "text_variables": {}
+}

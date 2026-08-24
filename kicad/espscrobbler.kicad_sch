@@ -1,0 +1,270 @@
+(kicad_sch (version 20240118) (generator "opencode")
+
+  (title_block
+    (title "ESP Scrobbler")
+    (date "2025-08-10")
+    (rev "1")
+    (comment 1 "Vinyl → PCM1808 → ESP32 → AcoustID → Last.fm")
+  )
+  (paper "A4")
+
+
+
+  (lib_symbols
+
+    (symbol "PCM1808" (pin_names (font (size 1.27))) (in_bom yes) (on_board yes)
+      (property "Reference" "U" (id 0) (at 0 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "PCM1808" (id 1) (at 0 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (id 2) (at 0 0) (effects (font (size 1.27 1.27)) hide yes))
+      (property "Datasheet" "https://www.ti.com/product/PCM1808" (id 3) (at 0 0) (effects (font (size 1.27 1.27)) hide yes))
+      (symbol "${UNIT}" (pin_names (font (size 1.27))) (in_bom yes) (on_board yes)
+        (rectangle (start -15 -25) (end 15 25) (stroke (width 0.25)) (fill (type none)))
+
+        (pin input (line (width 0.15)) (at -25 -19 0) (length 10) (name "VINL+" (effects (font (size 1.27)))) (number "2" (effects (font (size 1.27)))))
+        (pin input (line (width 0.15)) (at -25 -12 0) (length 10) (name "VINL-" (effects (font (size 1.27)))) (number "1" (effects (font (size 1.27)))))
+        (pin output (line (width 0.15)) (at -25 -5 0) (length 10) (name "VCOM" (effects (font (size 1.27)))) (number "3" (effects (font (size 1.27)))))
+        (pin input (line (width 0.15)) (at -25 19 0) (length 10) (name "VINR+" (effects (font (size 1.27)))) (number "5" (effects (font (size 1.27)))))
+        (pin input (line (width 0.15)) (at -25 12 0) (length 10) (name "VINR-" (effects (font (size 1.27)))) (number "4" (effects (font (size 1.27)))))
+
+        (pin input (line (width 0.15)) (at 25 -19 180) (length 10) (name "SCKI" (effects (font (size 1.27)))) (number "6" (effects (font (size 1.27)))))
+        (pin output (line (width 0.15)) (at 25 -12 180) (length 10) (name "DOUT" (effects (font (size 1.27)))) (number "7" (effects (font (size 1.27)))))
+        (pin input (line (width 0.15)) (at 25 -5 180) (length 10) (name "FMT0" (effects (font (size 1.27)))) (number "8" (effects (font (size 1.27)))))
+        (pin input (line (width 0.15)) (at 25 2 180) (length 10) (name "FMT1" (effects (font (size 1.27)))) (number "9" (effects (font (size 1.27)))))
+        (pin bidirectional (line (width 0.15)) (at 25 9 180) (length 10) (name "LRCK" (effects (font (size 1.27)))) (number "10" (effects (font (size 1.27)))))
+        (pin bidirectional (line (width 0.15)) (at 25 16 180) (length 10) (name "BCK" (effects (font (size 1.27)))) (number "11" (effects (font (size 1.27)))))
+
+        (pin no_connect (line (width 0.15)) (at -5 35 270) (length 10) (name "MD0" (effects (font (size 1.27)))) (number "12" (effects (font (size 1.27)))))
+        (pin no_connect (line (width 0.15)) (at 5 35 270) (length 10) (name "MD1" (effects (font (size 1.27)))) (number "13" (effects (font (size 1.27)))))
+        (pin power_in (line (width 0.15)) (at 0 35 270) (length 10) (name "DVDD" (effects (font (size 1.27)))) (number "14" (effects (font (size 1.27)))))
+      )
+    )
+
+    (symbol "ESP32_DEVKITC" (pin_names (font (size 1.27)) hide) (in_bom yes) (on_board yes)
+      (property "Reference" "U" (id 0) (at 0 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "ESP32 DevKitC" (id 1) (at 0 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (id 2) (at 0 0) (effects (font (size 1.27 1.27)) hide yes))
+      (property "Datasheet" "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/" (id 3) (at 0 0) (effects (font (size 1.27 1.27)) hide yes))
+      (symbol "${UNIT}" (pin_names (font (size 1.27)) hide) (in_bom yes) (on_board yes)
+        (rectangle (start -20 -30) (end 20 30) (stroke (width 0.25)) (fill (type none)))
+
+        (pin input (line (width 0.15)) (at -30 20 180) (length 10) (name "GPIO18\\nDIN" (effects (font (size 1.27)))) (number "18" (effects (font (size 1.27)))))
+
+        (pin output (line (width 0.15)) (at 30 0 0) (length 10) (name "GPIO15\\nBCLK" (effects (font (size 1.27)))) (number "15" (effects (font (size 1.27)))))
+        (pin output (line (width 0.15)) (at 30 10 0) (length 10) (name "GPIO17\\nWS" (effects (font (size 1.27)))) (number "17" (effects (font (size 1.27)))))
+        (pin output (line (width 0.15)) (at 30 20 0) (length 10) (name "GPIO4\\nLED" (effects (font (size 1.27)))) (number "4" (effects (font (size 1.27)))))
+
+        (pin bidirectional (line (width 0.15)) (at -10 40 270) (length 10) (name "GPIO0\\nBTN" (effects (font (size 1.27)))) (number "0" (effects (font (size 1.27)))))
+        (pin power_out (line (width 0.15)) (at 0 40 270) (length 10) (name "3V3" (effects (font (size 1.27)))) (number "3V3" (effects (font (size 1.27)))))
+        (pin power_out (line (width 0.15)) (at 10 40 270) (length 10) (name "5V" (effects (font (size 1.27)))) (number "5V" (effects (font (size 1.27)))))
+
+        (pin power_in (line (width 0.15)) (at 0 -40 90) (length 10) (name "GND" (effects (font (size 1.27)))) (number "GND" (effects (font (size 1.27)))))
+      )
+    )
+
+    (symbol "WS2812B" (pin_names (font (size 1.27))) (in_bom yes) (on_board yes)
+      (property "Reference" "D" (id 0) (at 0 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "WS2812B" (id 1) (at 0 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (id 2) (at 0 0) (effects (font (size 1.27 1.27)) hide yes))
+      (property "Datasheet" "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf" (id 3) (at 0 0) (effects (font (size 1.27 1.27)) hide yes))
+      (symbol "${UNIT}" (pin_names (font (size 1.27))) (in_bom yes) (on_board yes)
+        (rectangle (start -10 -10) (end 10 10) (stroke (width 0.25)) (fill (type none)))
+        (pin input (line (width 0.15)) (at -20 0 0) (length 10) (name "DIN" (effects (font (size 1.27)))) (number "1" (effects (font (size 1.27)))))
+        (pin output (line (width 0.15)) (at 20 0 180) (length 10) (name "DOUT" (effects (font (size 1.27)))) (number "2" (effects (font (size 1.27)))))
+        (pin power_in (line (width 0.15)) (at 10 -20 90) (length 10) (name "GND" (effects (font (size 1.27)))) (number "3" (effects (font (size 1.27)))))
+        (pin power_in (line (width 0.15)) (at -10 -20 90) (length 10) (name "VCC" (effects (font (size 1.27)))) (number "4" (effects (font (size 1.27)))))
+      )
+    )
+
+    (symbol "SW_PUSH" (pin_names (font (size 1.27))) (in_bom yes) (on_board yes)
+      (property "Reference" "SW" (id 0) (at 0 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "SW_PUSH" (id 1) (at 0 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (id 2) (at 0 0) (effects (font (size 1.27 1.27)) hide yes))
+      (property "Datasheet" "" (id 3) (at 0 0) (effects (font (size 1.27 1.27)) hide yes))
+      (symbol "${UNIT}" (pin_names (font (size 1.27))) (in_bom yes) (on_board yes)
+        (pin passive (line (width 0.15)) (at -6 -6 90) (length 4) (name "1" (effects (font (size 1.27)))) (number "1" (effects (font (size 1.27)))))
+        (pin passive (line (width 0.15)) (at 6 -6 90) (length 4) (name "2" (effects (font (size 1.27)))) (number "2" (effects (font (size 1.27)))))
+        (pin passive (line (width 0.15)) (at -6 6 270) (length 4) (name "3" (effects (font (size 1.27)))) (number "3" (effects (font (size 1.27)))))
+        (pin passive (line (width 0.15)) (at 6 6 270) (length 4) (name "4" (effects (font (size 1.27)))) (number "4" (effects (font (size 1.27)))))
+        (polyline (pts (xy -6 -6) (xy 6 -6) (xy 6 6) (xy -6 6) (xy -6 -6)) (stroke (width 0.15)) (fill (type none)))
+      )
+    )
+
+    (symbol "R" (pin_names (font (size 1.27))) (in_bom yes) (on_board yes)
+      (property "Reference" "R" (id 0) (at 0 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "R" (id 1) (at 0 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (id 2) (at 0 0) (effects (font (size 1.27 1.27)) hide yes))
+      (property "Datasheet" "" (id 3) (at 0 0) (effects (font (size 1.27 1.27)) hide yes))
+      (symbol "${UNIT}" (pin_names (font (size 1.27))) (in_bom yes) (on_board yes)
+        (rectangle (start -6 -3) (end 6 3) (stroke (width 0.15)) (fill (type none)))
+        (pin passive (line (width 0.15)) (at -12 0 0) (length 6) (name "1" (effects (font (size 1.27)))) (number "1" (effects (font (size 1.27)))))
+        (pin passive (line (width 0.15)) (at 12 0 180) (length 6) (name "2" (effects (font (size 1.27)))) (number "2" (effects (font (size 1.27)))))
+      )
+    )
+
+    (symbol "C" (pin_names (font (size 1.27))) (in_bom yes) (on_board yes)
+      (property "Reference" "C" (id 0) (at 0 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "C" (id 1) (at 0 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (id 2) (at 0 0) (effects (font (size 1.27 1.27)) hide yes))
+      (property "Datasheet" "" (id 3) (at 0 0) (effects (font (size 1.27 1.27)) hide yes))
+      (symbol "${UNIT}" (pin_names (font (size 1.27))) (in_bom yes) (on_board yes)
+        (line (start -4 -4) (end -4 4) (stroke (width 0.15)) (fill (type none)))
+        (line (start 4 -4) (end 4 4) (stroke (width 0.15)) (fill (type none)))
+        (line (start -10 0) (end -4 0) (stroke (width 0.15)) (fill (type none)))
+        (line (start 4 0) (end 10 0) (stroke (width 0.15)) (fill (type none)))
+        (pin passive (line (width 0.15)) (at -12 0 0) (length 2) (name "1" (effects (font (size 1.27)))) (number "1" (effects (font (size 1.27)))))
+        (pin passive (line (width 0.15)) (at 12 0 180) (length 2) (name "2" (effects (font (size 1.27)))) (number "2" (effects (font (size 1.27)))))
+      )
+    )
+  ) ;; end lib_symbols
+
+
+
+
+  (symbol (lib_name "PCM1808") (at 90 130 0) (unit 1) (in_bom yes) (on_board yes)
+    (property "Reference" "U1" (id 0) (at 90 130 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "PCM1808" (id 1) (at 90 145 0) (effects (font (size 1.27 1.27))))
+  )
+
+  (symbol (lib_name "ESP32_DEVKITC") (at 170 115 0) (unit 1) (in_bom yes) (on_board yes)
+    (property "Reference" "U2" (id 0) (at 170 115 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "ESP32 DevKitC" (id 1) (at 170 130 0) (effects (font (size 1.27 1.27))))
+  )
+
+  (symbol (lib_name "WS2812B") (at 170 185 0) (unit 1) (in_bom yes) (on_board yes)
+    (property "Reference" "D1" (id 0) (at 170 185 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "WS2812B" (id 1) (at 170 195 0) (effects (font (size 1.27 1.27))))
+  )
+
+  (symbol (lib_name "SW_PUSH") (at 170 40 0) (unit 1) (in_bom yes) (on_board yes)
+    (property "Reference" "SW1" (id 0) (at 170 40 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "SW_PUSH" (id 1) (at 170 50 0) (effects (font (size 1.27 1.27))))
+  )
+
+  (symbol (lib_name "R") (at 55 135 180) (unit 1) (in_bom yes) (on_board yes)
+    (property "Reference" "R1" (id 0) (at 55 135 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100k" (id 1) (at 55 130 0) (effects (font (size 1.27 1.27))))
+  )
+
+  (symbol (lib_name "R") (at 55 175 180) (unit 1) (in_bom yes) (on_board yes)
+    (property "Reference" "R2" (id 0) (at 55 175 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100k" (id 1) (at 55 170 0) (effects (font (size 1.27 1.27))))
+  )
+
+  (symbol (lib_name "R") (at 140 190 0) (unit 1) (in_bom yes) (on_board yes)
+    (property "Reference" "R3" (id 0) (at 140 190 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "1k" (id 1) (at 140 185 0) (effects (font (size 1.27 1.27))))
+  )
+
+  (symbol (lib_name "C") (at 30 135 0) (unit 1) (in_bom yes) (on_board yes)
+    (property "Reference" "C1" (id 0) (at 30 135 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "1uF" (id 1) (at 30 130 0) (effects (font (size 1.27 1.27))))
+  )
+
+  (symbol (lib_name "C") (at 30 175 0) (unit 1) (in_bom yes) (on_board yes)
+    (property "Reference" "C2" (id 0) (at 30 175 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "1uF" (id 1) (at 30 170 0) (effects (font (size 1.27 1.27))))
+  )
+
+  (symbol (lib_name "C") (at 140 210 90) (unit 1) (in_bom yes) (on_board yes)
+    (property "Reference" "C3" (id 0) (at 140 210 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100-470uF" (id 1) (at 145 210 0) (effects (font (size 1.27 1.27))))
+  )
+
+
+
+
+  (wire (pts (xy 10 135) (xy 18 135)) (stroke (width 0.15)))
+  (wire (pts (xy 20 135) (xy 40 135)) (stroke (width 0.15)))
+  (wire (pts (xy 42 135) (xy 48 135)) (stroke (width 0.15)))
+  (wire (pts (xy 67 135) (xy 72 135)) (stroke (width 0.15)))
+
+  (wire (pts (xy 10 175) (xy 18 175)) (stroke (width 0.15)))
+  (wire (pts (xy 20 175) (xy 40 175)) (stroke (width 0.15)))
+  (wire (pts (xy 42 175) (xy 48 175)) (stroke (width 0.15)))
+  (wire (pts (xy 67 175) (xy 72 175)) (stroke (width 0.15)))
+
+  (wire (pts (xy 72 135) (xy 72 111)) (stroke (width 0.15)))
+
+  (wire (pts (xy 72 175) (xy 72 149)) (stroke (width 0.15)))
+
+  (wire (pts (xy 115 111) (xy 115 105)) (stroke (width 0.15)))
+  (wire (pts (xy 115 105) (xy 120 105)) (stroke (width 0.15)))
+
+  (wire (pts (xy 115 118) (xy 140 118)) (stroke (width 0.15)))
+  (wire (pts (xy 140 118) (xy 140 135)) (stroke (width 0.15)))
+
+  (wire (pts (xy 115 139) (xy 130 139)) (stroke (width 0.15)))
+  (wire (pts (xy 130 139) (xy 150 119)) (stroke (width 0.15)))
+
+  (wire (pts (xy 115 146) (xy 125 146)) (stroke (width 0.15)))
+  (wire (pts (xy 125 146) (xy 155 115)) (stroke (width 0.15)))
+
+  (wire (pts (xy 90 155) (xy 90 160)) (stroke (width 0.15)))
+
+  (wire (pts (xy 175 170) (xy 195 170)) (stroke (width 0.15)))
+  (wire (pts (xy 175 170) (xy 175 175)) (stroke (width 0.15)))
+  (wire (pts (xy 195 170) (xy 195 185)) (stroke (width 0.15)))
+
+  (wire (pts (xy 180 200) (xy 180 205)) (stroke (width 0.15)))
+
+  (wire (pts (xy 145 210) (xy 145 195)) (stroke (width 0.15)))
+  (wire (pts (xy 150 215) (xy 150 205)) (stroke (width 0.15)))
+
+  (wire (pts (xy 157 42) (xy 164 42)) (stroke (width 0.15)))
+  (wire (pts (xy 164 42) (xy 164 37)) (stroke (width 0.15)))
+  (wire (pts (xy 164 37) (xy 160 34)) (stroke (width 0.15)))
+  (wire (pts (xy 176 42) (xy 176 46)) (stroke (width 0.15)))
+
+  (wire (pts (xy 135 210) (xy 140 210)) (stroke (width 0.15)))
+
+
+
+  (label "I2S_BCLK" (at 155 115 180) (effects (font (size 1.27 1.27)) (justify left)))
+  (label "I2S_WS" (at 150 119 180) (effects (font (size 1.27 1.27)) (justify left)))
+  (label "I2S_DATA" (at 140 135 180) (effects (font (size 1.27 1.27)) (justify left)))
+  (label "SCKI_24M" (at 120 105 180) (effects (font (size 1.27 1.27)) (justify left)))
+  (label "LED_DATA" (at 175 175 90) (effects (font (size 1.27 1.27)) (justify left)))
+  (label "BTN" (at 164 42 180) (effects (font (size 1.27 1.27)) (justify left)))
+
+
+
+  (symbol (lib_name "+3V3") (at 30 100 0) (unit 1) (in_bom yes) (on_board yes)
+    (property "Reference" "#PWR01" (id 0) (at 30 100 0) (effects (font (size 1.27 1.27)) hide yes))
+    (property "Value" "+3V3" (id 1) (at 30 100 0) (effects (font (size 1.27 1.27))))
+  )
+  (symbol (lib_name "+5V") (at 135 210 90) (unit 1) (in_bom yes) (on_board yes)
+    (property "Reference" "#PWR02" (id 0) (at 135 210 0) (effects (font (size 1.27 1.27)) hide yes))
+    (property "Value" "+5V" (id 1) (at 135 210 0) (effects (font (size 1.27 1.27))))
+  )
+  (symbol (lib_name "GND") (at 40 110 0) (unit 1) (in_bom yes) (on_board yes)
+    (property "Reference" "#PWR03" (id 0) (at 40 110 0) (effects (font (size 1.27 1.27)) hide yes))
+    (property "Value" "GND" (id 1) (at 40 110 0) (effects (font (size 1.27 1.27))))
+  )
+  (symbol (lib_name "GND") (at 180 205 0) (unit 1) (in_bom yes) (on_board yes)
+    (property "Reference" "#PWR04" (id 0) (at 180 205 0) (effects (font (size 1.27 1.27)) hide yes))
+    (property "Value" "GND" (id 1) (at 180 205 0) (effects (font (size 1.27 1.27))))
+  )
+  (symbol (lib_name "GND") (at 160 34 0) (unit 1) (in_bom yes) (on_board yes)
+    (property "Reference" "#PWR05" (id 0) (at 160 34 0) (effects (font (size 1.27 1.27)) hide yes))
+    (property "Value" "GND" (id 1) (at 160 34 0) (effects (font (size 1.27 1.27))))
+  )
+
+  (wire (pts (xy 30 100) (xy 30 115)) (stroke (width 0.15)))
+  (wire (pts (xy 30 115) (xy 90 115)) (stroke (width 0.15)))
+  (wire (pts (xy 90 115) (xy 90 155)) (stroke (width 0.15)))
+
+  (wire (pts (xy 40 110) (xy 40 125)) (stroke (width 0.15)))
+  (wire (pts (xy 40 125) (xy 80 125)) (stroke (width 0.15)))
+
+
+
+  (text "PCM1808 breakout strapping:\n  M-48K = SHORT  (48 kHz)\n  SLAVE = SHORT\n  I2S-24 = OPEN\n  Onboard 24.576 MHz OSC"
+    (at 10 215 0) (effects (font (size 1.27 1.27)) (justify left))
+  )
+  (text "NeoPixel: VCC→5V, GND→GND\nAdd 100-470uF cap near strip\n1k series resistor on DIN"
+    (at 135 225 0) (effects (font (size 1.27 1.27)) (justify left))
+  )
+  (text "Button: GPIO0 → GND\n(built-in pull-up)"
+    (at 165 55 0) (effects (font (size 1.27 1.27)) (justify left))
+  )
+)
