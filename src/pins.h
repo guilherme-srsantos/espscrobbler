@@ -52,7 +52,11 @@
 #endif
 #endif
 
-#define AUDIO_SAMPLE_RATE 96000
+// Must match the PCM1808 breakout straps (M-48K SHORT + SLAVE SHORT with
+// the onboard 24.576 MHz SCKI = 512fs). A mismatch (e.g. 96k with M-48K
+// strapped) makes the chip output digital zero — constant ~1-LSB data and
+// rms pinned at exactly 0.00001526 regardless of input.
+#define AUDIO_SAMPLE_RATE 48000
 #define AUDIO_CHANNELS 2
 
 #define I2S_READ_FRAMES 1024

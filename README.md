@@ -8,7 +8,7 @@ and scrobbles them to [Last.fm](https://last.fm).
 
 ## How it works
 
-1. I2S ADC (PCM1808) digitizes the turntable's RCA output at 96 kHz
+1. I2S ADC (PCM1808) digitizes the turntable's RCA output at 48 kHz
    (chromaprint resamples internally to ~11 kHz mono)
 2. When signal is detected for >1.5 s, it captures ~45 s of audio through
    Chromaprint (ported to the ESP32, bit-identical to upstream `fpcalc`)

@@ -74,14 +74,22 @@ int AudioCapture::readFrames(int16_t *stereo, int maxFrames, uint32_t timeoutMs)
   int got = bytesRead / (AUDIO_CHANNELS * sizeof(int32_t));
 
   uint64_t sumSq = 0;
+  int maxAbs = peak_;
   for (int i = 0; i < got; i++) {
     int32_t l = rawBuf_[i * 2];
     int32_t r = rawBuf_[i * 2 + 1];
-    stereo[i * 2] = (int16_t)(l >> 16);
-    stereo[i * 2 + 1] = (int16_t)(r >> 16);
-    int32_t m = (l >> 16) + (r >> 16);
+    int16_t ls = (int16_t)(l >> 16);
+    int16_t rs = (int16_t)(r >> 16);
+    stereo[i * 2] = ls;
+    stereo[i * 2 + 1] = rs;
+    int al = ls < 0 ? -ls : ls;
+    int ar = rs < 0 ? -rs : rs;
+    if (al > maxAbs) maxAbs = al;
+    if (ar > maxAbs) maxAbs = ar;
+    int32_t m = ls + rs;
     sumSq += (uint64_t)((int64_t)m * m);
   }
+  peak_ = maxAbs;
   double mean = (double)sumSq / (double)(got * 4);
   rms_ = (float)sqrt(mean) / 32768.0f;
 

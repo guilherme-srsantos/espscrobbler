@@ -159,7 +159,20 @@ void loop() {
 
   if (buttonEvent) {
     buttonEvent = false;
-    scrobbler.buttonPress(buttonLong);
+    if (scrobbler.state() == State::Idle) {
+      // Diagnostic: toggle WiFi to test whether the radio browns out the
+      // PCM1808's analog front-end (input reads digital dither when WiFi on).
+      if (WiFi.getMode() != WIFI_OFF) {
+        LOG("[diag] wifi OFF — play audio and watch peak\n");
+        WiFi.mode(WIFI_OFF);
+        delay(200);
+      } else {
+        LOG("[diag] wifi ON\n");
+        wifiConnect();
+      }
+    } else {
+      scrobbler.buttonPress(buttonLong);
+    }
   }
 
   scrobbler.update();
@@ -167,7 +180,9 @@ void loop() {
   static unsigned long lastRmsLog = 0;
   if (millis() - lastRmsLog > 500) {
     lastRmsLog = millis();
-    LOG("[audio] rms=%.8f heap=%u\n", audio.lastRms(), (unsigned)ESP.getFreeHeap());
+    LOG("[audio] rms=%.8f peak=%d heap=%u\n", audio.lastRms(), audio.lastPeak(),
+        (unsigned)ESP.getFreeHeap());
+    audio.resetPeak();
   }
 
 #ifdef ENABLE_DISPLAY
