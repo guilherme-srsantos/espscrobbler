@@ -8,8 +8,22 @@
 
 namespace chromaprint {
 
+// ESP32 port patch: size the rolling integral image from the actual max
+// filter width (16 for the bundled configs) instead of a hardcoded 256.
+// Upstream 1.6.1 lazily allocates 257 rows x 12 columns x 8 bytes (~24 KB
+// contiguous) on the first feed; 17 rows (~1.6 KB) suffice and the smaller
+// allocation is the difference between fitting and bad_alloc on a classic
+// ESP32. Behavior is identical: the ring only needs max_filter_width+1 rows.
+static size_t MaxFilterWidth(const Classifier *classifiers, size_t num_classifiers) {
+	size_t width = 0;
+	for (size_t i = 0; i < num_classifiers; i++) {
+		width = std::max(width, (size_t) classifiers[i].filter().width());
+	}
+	return width;
+}
+
 FingerprintCalculator::FingerprintCalculator(const Classifier *classifiers, size_t num_classifiers)
-	: m_classifiers(classifiers), m_num_classifiers(num_classifiers), m_image(256)
+	: m_classifiers(classifiers), m_num_classifiers(num_classifiers), m_image(MaxFilterWidth(classifiers, num_classifiers))
 {
 	m_max_filter_width = 0;
 	for (size_t i = 0; i < num_classifiers; i++) {

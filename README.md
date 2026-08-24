@@ -157,4 +157,8 @@ All thresholds live in `src/pins.h`:
 ## License
 
 Firmware: MIT. The vendored `lib/chromaprint` is (C) Lukas Lalinsky,
-LGPL-2.1, taken unmodified from acoustid/chromaprint v1.6.1.
+LGPL-2.1, from acoustid/chromaprint v1.6.1 with one local patch:
+`fingerprint_calculator.cpp` sizes its rolling integral image from the real
+max classifier filter width (17 rows) instead of a hardcoded 257 — the
+upstream lazy allocation (~24 KB contiguous on first feed) does not fit a
+classic ESP32 next to everything else.

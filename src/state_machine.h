@@ -24,6 +24,8 @@ class Scrobbler {
   State state() const { return state_; }
   const TrackInfo &currentTrack() const { return current_; }
   bool trackKnown() const { return known_; }
+  bool fingerprintReady() const { return fpReady_; }
+  bool fpStartFailed() const { return fpStartFailed_; }
 
  private:
   void startCapture();
@@ -50,6 +52,7 @@ class Scrobbler {
   volatile bool capturing_ = false;
   volatile bool finishRequested_ = false;
   volatile bool fpReady_ = false;
+  volatile bool fpStartFailed_ = false;
   volatile float fpSeconds_ = 0;
   std::string fingerprint_;
   void *mutex_ = nullptr;

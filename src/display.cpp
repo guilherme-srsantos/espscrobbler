@@ -3,16 +3,127 @@
 #ifdef ENABLE_DISPLAY
 
 #include <Adafruit_SSD1306.h>
+#include "log.h"
 #include "pins.h"
 
 static Adafruit_SSD1306 oled(128, 64, &Wire, -1);
 static bool ok = false;
 static uint32_t frame = 0;
 
+// Hang-proof bit-banged I2C address probe with bus recovery. The hardware
+// Wire driver blocks forever if a miswired/unpowered slave holds a line low
+// (e.g. crossed SDA/SCL: the display ACKs onto the master's clock). This
+// probe bounds every wait, recovers a stuck bus, and returns an ACK verdict.
+static bool i2cProbe(uint8_t sda, uint8_t scl, uint8_t addr) {
+  pinMode(sda, INPUT_PULLUP);
+  pinMode(scl, INPUT_PULLUP);
+  delayMicroseconds(5);
+
+  // bus recovery: if SDA is held low, clock SCL (up to 9 pulses) to let the
+  // slave release it
+  for (int i = 0; i < 9 && digitalRead(sda) == LOW; i++) {
+    pinMode(scl, OUTPUT);
+    digitalWrite(scl, LOW);
+    delayMicroseconds(5);
+    pinMode(scl, INPUT_PULLUP);
+    delayMicroseconds(5);
+  }
+  if (digitalRead(sda) == LOW || digitalRead(scl) == LOW) return false;
+
+  // bounded wait for SCL to actually rise (clock stretch guard)
+  auto sclHigh = [&](uint32_t us) {
+    uint32_t t0 = micros();
+    while (digitalRead(scl) == LOW) {
+      if (micros() - t0 > us) return false;
+      delayMicroseconds(2);
+    }
+    return true;
+  };
+
+  // START
+  pinMode(sda, OUTPUT);
+  digitalWrite(sda, LOW);
+  delayMicroseconds(5);
+  pinMode(scl, OUTPUT);
+  digitalWrite(scl, LOW);
+  delayMicroseconds(5);
+
+  bool ack = false;
+  uint8_t byte = addr << 1;
+  for (int i = 7; i >= 0; i--) {
+    bool bit = (byte >> i) & 1;
+    if (bit) {
+      pinMode(sda, INPUT_PULLUP);
+    } else {
+      pinMode(sda, OUTPUT);
+      digitalWrite(sda, LOW);
+    }
+    delayMicroseconds(3);
+    pinMode(scl, INPUT_PULLUP);
+    if (!sclHigh(1000)) goto stop;
+    delayMicroseconds(3);
+    pinMode(scl, OUTPUT);
+    digitalWrite(scl, LOW);
+  }
+  // release SDA, clock in the ACK bit
+  pinMode(sda, INPUT_PULLUP);
+  delayMicroseconds(3);
+  pinMode(scl, INPUT_PULLUP);
+  if (!sclHigh(1000)) goto stop;
+  ack = digitalRead(sda) == LOW;
+  delayMicroseconds(3);
+  pinMode(scl, OUTPUT);
+  digitalWrite(scl, LOW);
+
+stop:
+  // STOP: SDA low while SCL rises, then release SDA
+  pinMode(sda, OUTPUT);
+  digitalWrite(sda, LOW);
+  delayMicroseconds(3);
+  pinMode(scl, INPUT_PULLUP);
+  delayMicroseconds(3);
+  pinMode(sda, INPUT_PULLUP);
+  delayMicroseconds(3);
+  return ack;
+}
+
 void displayInit() {
-  Wire.begin(PIN_OLED_SDA, PIN_OLED_SCL);
-  ok = oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+  // Probe both pin orientations and both common SSD1306 addresses before
+  // handing the pins to the Wire driver — a miswired display would
+  // otherwise hang boot inside the first transaction.
+  struct { uint8_t sda, scl; const char *note; } orientations[] = {
+      {PIN_OLED_SDA, PIN_OLED_SCL, ""},
+      {PIN_OLED_SCL, PIN_OLED_SDA, " (SDA/SCL crossed — labels or harness)"},
+  };
+  uint8_t addr = 0;
+  uint8_t useSda = 0, useScl = 0;
+  const char *note = "";
+  for (auto &o : orientations) {
+    if (i2cProbe(o.sda, o.scl, 0x3C)) {
+      addr = 0x3C;
+    } else if (i2cProbe(o.sda, o.scl, 0x3D)) {
+      addr = 0x3D;
+    } else {
+      continue;
+    }
+    useSda = o.sda;
+    useScl = o.scl;
+    note = o.note;
+    break;
+  }
+
+  if (!addr) {
+    LOG("[display] no I2C device on %d/%d — check VDD=3V3, GND and the SDA/"
+        "SCL wires; display disabled\n", PIN_OLED_SDA, PIN_OLED_SCL);
+    ok = false;
+    return;
+  }
+
+  Wire.begin(useSda, useScl);
+  ok = oled.begin(SSD1306_SWITCHCAPVCC, addr);
   if (ok) {
+    LOG("[display] SSD1306 at 0x%02X, sda=%d scl=%d%s\n", addr, useSda,
+        useScl, note);
     oled.clearDisplay();
     oled.display();
     delay(100);
@@ -25,6 +136,8 @@ void displayInit() {
     oled.setCursor(0, 0);
     oled.println("esp-scrobbler");
     oled.display();
+  } else {
+    LOG("[display] probe found 0x%02X but init failed%s\n", addr, note);
   }
 }
 

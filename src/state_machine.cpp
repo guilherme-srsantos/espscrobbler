@@ -26,7 +26,12 @@ unsigned long Scrobbler::playedSecs() const {
 }
 
 void Scrobbler::startCapture() {
-  fp_->start();
+  if (!fp_->start()) {
+    // chromaprint context couldn't be built (heap) — main() reboots for a
+    // fresh-heap retry; the ~5 s cost is acceptable mid-track.
+    fpStartFailed_ = true;
+    return;
+  }
   capturing_ = true;
   finishRequested_ = false;
   fpReady_ = false;
