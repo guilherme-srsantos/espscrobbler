@@ -1,0 +1,30 @@
+.pio/
+.venv/
+.vscode/
+.cache/
+.crush/
+__pycache__/
+*.o
+*.elf
+*.bin
+!data/*.example
+
+# secrets — never commit
+data/secrets.json
+
+# large audio test fixtures
+*.mp3
+*.wav
+
+# kicad lock/backup files
+*.lck
+*.bak
+*-backups/
+fp-info-cache
+
+# scratch
+screenlog.*
+skidl_REPL.*
+compile_commands.json
+.history/
+test/host/scrobble-test
